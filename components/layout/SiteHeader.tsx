@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { ENGINEER_PROFILE } from '@/lib/portfolio-data';
+import { industrialButtonVariants } from '@/components/ui/IndustrialPrimitives';
+import { cn } from '@/lib/utils';
 
 const NAV_LINKS = [
   { href: '/#about', label: 'About' },
@@ -17,7 +19,7 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-titanium/12 bg-[#10151D]/95">
+    <header className="sticky top-0 z-40 border-b border-titanium/12 bg-graphite/95">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-8 px-6 py-4">
         {/* Zone 1: Single-line Brand Wordmark */}
         <Link
@@ -47,7 +49,10 @@ export function SiteHeader() {
         <div className="flex items-center gap-3 shrink-0">
           <Link
             href={ENGINEER_PROFILE.resumePath}
-            className="hidden sm:inline-flex items-center justify-center rounded-md bg-armor-red px-4 py-2 text-xs font-semibold text-porcelain whitespace-nowrap shrink-0 transition-colors hover:bg-armor-red/90"
+            className={cn(
+              industrialButtonVariants({ variant: 'primary', size: 'sm' }),
+              'hidden sm:inline-flex'
+            )}
           >
             View Resume
           </Link>
@@ -89,7 +94,10 @@ export function SiteHeader() {
             <Link
               href={ENGINEER_PROFILE.resumePath}
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex w-full items-center justify-center rounded-md bg-armor-red px-4 py-2.5 text-sm font-semibold text-porcelain"
+              className={cn(
+                industrialButtonVariants({ variant: 'primary', size: 'md' }),
+                'mt-2 w-full text-sm'
+              )}
             >
               View Resume
             </Link>

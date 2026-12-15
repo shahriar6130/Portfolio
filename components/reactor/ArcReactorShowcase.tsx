@@ -8,6 +8,8 @@ import {
   getModeTargetExplodedFactor,
 } from '@/lib/reactor-kinematics';
 import { ArcReactorStaticFallback } from './ArcReactorStaticFallback';
+import { segmentedTabVariants } from '@/components/ui/IndustrialPrimitives';
+import { cn } from '@/lib/utils';
 
 const ArcReactorCanvas = dynamic(
   () => import('./ArcReactorCanvas').then((mod) => mod.ArcReactorCanvas),
@@ -111,45 +113,48 @@ export function ArcReactorShowcase() {
           onClick={() => setControlsCollapsed((prev) => !prev)}
           aria-expanded={!controlsCollapsed}
           aria-label={controlsCollapsed ? 'Show reactor controls' : 'Hide reactor controls'}
-          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1.5 rounded-md border border-titanium/20 bg-[#10151D]/95 px-2.5 py-1 font-mono text-[11px] text-titanium-muted transition-colors hover:border-reactor-cyan/50 hover:text-porcelain"
+          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1.5 rounded-md border border-titanium/20 bg-graphite/95 px-2.5 py-1 font-mono text-xs text-titanium-muted transition-colors hover:border-reactor-cyan/50 hover:text-porcelain"
         >
           <Eye className="h-3.5 w-3.5 text-reactor-cyan" aria-hidden="true" />
           <span>{controlsCollapsed ? 'Show Controls' : 'Hide Controls'}</span>
         </button>
 
         {!controlsCollapsed && (
-          <div className="pointer-events-auto flex w-full max-w-[500px] flex-wrap items-center justify-between gap-3 rounded-lg border border-titanium/20 bg-[#10151D]/95 px-3 py-2 shadow-lg">
+          <div className="pointer-events-auto flex w-full max-w-[500px] flex-wrap items-center justify-between gap-3 rounded-lg border border-titanium/20 bg-graphite/95 px-3 py-2 shadow-lg">
             <div className="flex items-center gap-1 rounded-md bg-graphite-surface p-1" role="group" aria-label="Reactor view mode">
               <button
                 type="button"
                 onClick={() => handleModeChange('nominal')}
-                className={`whitespace-nowrap shrink-0 rounded px-2.5 py-1 text-xs font-medium transition-colors ${
-                  !showStaticFallback && mode === 'nominal'
-                    ? 'bg-porcelain text-graphite'
-                    : 'text-titanium-muted hover:text-porcelain'
-                }`}
+                className={cn(
+                  segmentedTabVariants({
+                    state: !showStaticFallback && mode === 'nominal' ? 'activePorcelain' : 'inactive',
+                  }),
+                  'px-2.5 py-1'
+                )}
               >
                 Nominal
               </button>
               <button
                 type="button"
                 onClick={() => handleModeChange('exploded')}
-                className={`whitespace-nowrap shrink-0 rounded px-2.5 py-1 text-xs font-medium transition-colors ${
-                  !showStaticFallback && mode === 'exploded'
-                    ? 'bg-porcelain text-graphite'
-                    : 'text-titanium-muted hover:text-porcelain'
-                }`}
+                className={cn(
+                  segmentedTabVariants({
+                    state: !showStaticFallback && mode === 'exploded' ? 'activePorcelain' : 'inactive',
+                  }),
+                  'px-2.5 py-1'
+                )}
               >
                 Exploded
               </button>
               <button
                 type="button"
                 onClick={() => handleModeChange('static')}
-                className={`whitespace-nowrap shrink-0 rounded px-2.5 py-1 text-xs font-medium transition-colors ${
-                  showStaticFallback
-                    ? 'bg-reactor-cyan text-graphite font-semibold'
-                    : 'text-titanium-muted hover:text-porcelain'
-                }`}
+                className={cn(
+                  segmentedTabVariants({
+                    state: showStaticFallback ? 'activeCyan' : 'inactive',
+                  }),
+                  'px-2.5 py-1'
+                )}
               >
                 Blueprint
               </button>

@@ -8,6 +8,11 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { ProjectSchematic } from '@/components/portfolio/ProjectSchematic';
 import { MotionFade } from '@/components/portfolio/MotionSection';
+import {
+  industrialButtonVariants,
+  industrialCardVariants,
+} from '@/components/ui/IndustrialPrimitives';
+import { cn } from '@/lib/utils';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -60,12 +65,12 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
 
           {/* Header Metadata */}
           <div className="mt-8 border-b border-titanium/14 pb-8">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-titanium-muted">
+            <div className="technical-meta flex flex-wrap items-center gap-2 text-titanium-muted">
               <span className="text-stark-gold">{project.code}</span>
               <span aria-hidden="true">·</span>
               <span className="text-reactor-cyan">{project.status}</span>
               <span aria-hidden="true">·</span>
-              <span className="tabular-nums">{project.year}</span>
+              <span>{project.year}</span>
               <span aria-hidden="true">·</span>
               <span>{project.domain}</span>
             </div>
@@ -78,7 +83,7 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <Link
                 href={project.demoPath}
-                className="inline-flex items-center gap-2 rounded-md bg-armor-red px-4 py-2.5 text-xs font-semibold text-porcelain transition-colors hover:bg-armor-red/90 whitespace-nowrap"
+                className={industrialButtonVariants({ variant: 'primary', size: 'md' })}
               >
                 <span>Open Live Demonstration</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -87,7 +92,7 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-titanium/25 px-4 py-2.5 text-xs font-medium text-porcelain transition-colors hover:border-reactor-cyan hover:text-reactor-cyan whitespace-nowrap"
+                className={industrialButtonVariants({ variant: 'secondary', size: 'md' })}
               >
                 <span>Inspect Repository</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -104,15 +109,20 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
                 className="h-full min-h-[220px]"
               />
             </div>
-            <div className="flex flex-col justify-center rounded-xl border border-titanium/14 bg-graphite-elevated p-6 lg:col-span-6">
-              <h2 className="font-mono text-xs uppercase tracking-wider text-reactor-cyan">
+            <div
+              className={cn(
+                industrialCardVariants({ surface: 'graphite' }),
+                'flex flex-col justify-center lg:col-span-6'
+              )}
+            >
+              <h2 className="eyebrow-dark uppercase tracking-wider">
                 Technology Stack
               </h2>
               <p className="mt-3 font-mono text-sm leading-relaxed text-porcelain">
                 {project.techStack.join(' · ')}
               </p>
 
-              <h2 className="mt-6 font-mono text-xs uppercase tracking-wider text-stark-gold">
+              <h2 className="eyebrow-dark mt-6 uppercase tracking-wider text-stark-gold">
                 Personal Contribution
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-titanium-muted">
@@ -123,7 +133,7 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
 
           {/* Problem Statement & Technical Architecture */}
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <section className="rounded-xl border border-titanium/14 bg-graphite-elevated p-6">
+            <section className={industrialCardVariants({ surface: 'graphite' })}>
               <h2 className="font-display text-xl font-bold text-porcelain">
                 Problem Statement
               </h2>
@@ -132,7 +142,7 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
               </p>
             </section>
 
-            <section className="rounded-xl border border-titanium/14 bg-graphite-elevated p-6">
+            <section className={industrialCardVariants({ surface: 'graphite' })}>
               <h2 className="font-display text-xl font-bold text-porcelain">
                 Technical Architecture
               </h2>
@@ -143,7 +153,7 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
           </div>
 
           {/* Architecture Node Pipeline */}
-          <section className="mt-10 rounded-xl border border-titanium/14 bg-graphite-elevated p-6">
+          <section className={cn(industrialCardVariants({ surface: 'graphite' }), 'mt-10')}>
             <h2 className="font-display text-xl font-bold text-porcelain">
               System Dataflow
             </h2>
@@ -153,7 +163,7 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
                   key={node.id}
                   className="rounded-lg border border-titanium/12 bg-graphite p-4"
                 >
-                  <p className="font-mono text-[11px] text-reactor-cyan">
+                  <p className="technical-meta text-reactor-cyan">
                     {node.layer}
                   </p>
                   <h3 className="mt-1 font-display text-sm font-bold text-porcelain">
@@ -166,11 +176,11 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
           </section>
 
           {/* Key Engineering Decisions */}
-          <section className="mt-10 rounded-xl border border-titanium/14 bg-graphite-elevated p-6">
+          <section className={cn(industrialCardVariants({ surface: 'graphite' }), 'mt-10')}>
             <h2 className="font-display text-xl font-bold text-porcelain">
               Important Engineering Decisions
             </h2>
-            <div className="mt-5 divide-y divide-titanium/10">
+            <div className="mt-5 divide-y divide-titanium/12">
               {project.engineeringDecisions.map((item) => (
                 <div key={item.decision} className="py-4 first:pt-0 last:pb-0">
                   <h3 className="font-display text-base font-semibold text-stark-gold">
@@ -186,7 +196,7 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
 
           {/* Challenges & Verified Results */}
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <section className="rounded-xl border border-titanium/14 bg-graphite-elevated p-6">
+            <section className={industrialCardVariants({ surface: 'graphite' })}>
               <h2 className="font-display text-xl font-bold text-porcelain">
                 Engineering Challenges
               </h2>
@@ -200,7 +210,7 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
               </ul>
             </section>
 
-            <section className="rounded-xl border border-titanium/14 bg-graphite-elevated p-6">
+            <section className={industrialCardVariants({ surface: 'graphite' })}>
               <h2 className="font-display text-xl font-bold text-porcelain">
                 Verified Results
               </h2>

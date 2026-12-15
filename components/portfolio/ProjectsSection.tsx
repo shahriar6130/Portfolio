@@ -9,6 +9,12 @@ import {
   filterProjectsByStatus,
   getProjectCounts,
 } from '@/lib/portfolio-data';
+import {
+  SectionEyebrow,
+  industrialCardVariants,
+  segmentedTabVariants,
+} from '@/components/ui/IndustrialPrimitives';
+import { cn } from '@/lib/utils';
 import { ProjectSchematic } from './ProjectSchematic';
 
 const FILTER_OPTIONS: ProjectFilter[] = [
@@ -27,17 +33,15 @@ export function ProjectsSection() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="border-t border-titanium/12 py-20 lg:py-24"
+      className="border-t border-titanium/12 bg-graphite py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs tracking-wide text-reactor-cyan">
-              02. Selected Engineering Work
-            </p>
+            <SectionEyebrow>02. Selected Engineering Work</SectionEyebrow>
             <h2
               id="projects-heading"
-              className="mt-2 font-display text-3xl font-bold tracking-tight text-porcelain sm:text-4xl"
+              className="section-heading mt-2 text-porcelain"
             >
               Systems, 3D architectures, and active builds
             </h2>
@@ -50,7 +54,7 @@ export function ProjectsSection() {
           <div
             role="group"
             aria-label="Filter projects by status"
-            className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-titanium/15 bg-graphite-elevated p-1 self-start md:self-auto"
+            className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-titanium/14 bg-graphite-elevated p-1 self-start md:self-auto"
           >
             {FILTER_OPTIONS.map((filter) => {
               const isSelected = activeFilter === filter;
@@ -60,14 +64,12 @@ export function ProjectsSection() {
                   type="button"
                   onClick={() => setActiveFilter(filter)}
                   aria-pressed={isSelected}
-                  className={`whitespace-nowrap shrink-0 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                    isSelected
-                      ? 'bg-porcelain text-graphite'
-                      : 'text-titanium-muted hover:text-porcelain'
-                  }`}
+                  className={segmentedTabVariants({
+                    state: isSelected ? 'activePorcelain' : 'inactive',
+                  })}
                 >
                   {filter}{' '}
-                  <span className="font-mono tabular-nums opacity-75">
+                  <span className="font-mono tabular-nums opacity-80">
                     ({counts[filter]})
                   </span>
                 </button>
@@ -83,7 +85,10 @@ export function ProjectsSection() {
           {visibleProjects.map((project) => (
             <article
               key={project.slug}
-              className="flex flex-col justify-between rounded-xl border border-titanium/14 bg-graphite-elevated p-6 transition-colors hover:border-titanium/30"
+              className={cn(
+                industrialCardVariants({ surface: 'graphite', interactive: true }),
+                'flex flex-col justify-between'
+              )}
             >
               <div>
                 <ProjectSchematic
@@ -92,7 +97,7 @@ export function ProjectsSection() {
                 />
 
                 {/* Clean unboxed metadata line (zero pill boxes) */}
-                <div className="mt-5 flex flex-wrap items-center gap-2 font-mono text-xs text-titanium-muted">
+                <div className="technical-meta mt-5 flex flex-wrap items-center gap-2 text-titanium-muted">
                   <span className="text-stark-gold">{project.code}</span>
                   <span aria-hidden="true">·</span>
                   <span
@@ -107,7 +112,7 @@ export function ProjectsSection() {
                     {project.status}
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">{project.year}</span>
+                  <span>{project.year}</span>
                   <span aria-hidden="true">·</span>
                   <span>{project.domain}</span>
                 </div>
@@ -115,7 +120,7 @@ export function ProjectsSection() {
                 <h3 className="mt-2 font-display text-xl font-bold text-porcelain">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="hover:text-reactor-cyan transition-colors"
+                    className="transition-colors hover:text-reactor-cyan"
                   >
                     {project.title}
                   </Link>
@@ -127,12 +132,12 @@ export function ProjectsSection() {
                   {project.summary}
                 </p>
 
-                <p className="mt-4 font-mono text-xs text-titanium-muted">
+                <p className="technical-meta mt-4 text-titanium-muted">
                   {project.techStack.join(' · ')}
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-titanium/10 pt-4">
+              <div className="mt-6 flex items-center justify-between border-t border-titanium/12 pt-4">
                 <Link
                   href={`/projects/${project.slug}`}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-reactor-cyan transition-colors hover:text-porcelain whitespace-nowrap"
@@ -144,7 +149,7 @@ export function ProjectsSection() {
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-medium text-titanium-muted underline-offset-4 hover:text-porcelain hover:underline whitespace-nowrap"
+                  className="text-xs font-medium text-titanium-muted underline-offset-4 transition-colors hover:text-porcelain hover:underline whitespace-nowrap"
                 >
                   Repository
                 </a>

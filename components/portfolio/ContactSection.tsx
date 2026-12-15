@@ -4,6 +4,12 @@ import React, { useState } from 'react';
 import { CheckCircle2, Mail, Send } from 'lucide-react';
 import { ENGINEER_PROFILE } from '@/lib/portfolio-data';
 import { ContactPayload, validateContactPayload } from '@/lib/contact-validation';
+import {
+  IndustrialButton,
+  SectionEyebrow,
+  industrialCardVariants,
+} from '@/components/ui/IndustrialPrimitives';
+import { cn } from '@/lib/utils';
 
 export function ContactSection() {
   const [form, setForm] = useState<ContactPayload>({
@@ -68,16 +74,14 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-titanium/12 py-20 lg:py-24"
+      className="border-t border-titanium/12 bg-graphite py-20 lg:py-24"
     >
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="font-mono text-xs tracking-wide text-reactor-cyan">
-            06. Contact & Direct Channels
-          </p>
+          <SectionEyebrow>06. Contact & Direct Channels</SectionEyebrow>
           <h2
             id="contact-heading"
-            className="mt-2 font-display text-3xl font-bold tracking-tight text-porcelain sm:text-4xl"
+            className="section-heading mt-2 text-porcelain"
           >
             Start an engineering conversation
           </h2>
@@ -131,7 +135,10 @@ export function ContactSection() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-xl border border-titanium/14 bg-graphite-elevated p-6 sm:p-8"
+            className={cn(
+              industrialCardVariants({ surface: 'graphite' }),
+              'sm:p-8'
+            )}
           >
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
@@ -151,10 +158,10 @@ export function ContactSection() {
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'contact-name-error' : undefined}
                   placeholder="Elena Vance"
-                  className="mt-1.5 w-full rounded-md border border-titanium/20 bg-graphite px-3.5 py-2.5 text-sm text-porcelain placeholder:text-titanium-muted/50 focus:border-reactor-cyan"
+                  className="mt-1.5 w-full rounded-md border border-titanium/20 bg-graphite px-3.5 py-2.5 text-sm text-porcelain placeholder:text-placeholder focus:border-reactor-cyan"
                 />
                 {errors.name && (
-                  <p id="contact-name-error" className="mt-1.5 text-xs text-[#F28B82]">
+                  <p id="contact-name-error" className="mt-1.5 text-xs text-armor-red-text">
                     {errors.name}
                   </p>
                 )}
@@ -177,10 +184,10 @@ export function ContactSection() {
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'contact-email-error' : undefined}
                   placeholder="elena@company.com"
-                  className="mt-1.5 w-full rounded-md border border-titanium/20 bg-graphite px-3.5 py-2.5 text-sm text-porcelain placeholder:text-titanium-muted/50 focus:border-reactor-cyan"
+                  className="mt-1.5 w-full rounded-md border border-titanium/20 bg-graphite px-3.5 py-2.5 text-sm text-porcelain placeholder:text-placeholder focus:border-reactor-cyan"
                 />
                 {errors.email && (
-                  <p id="contact-email-error" className="mt-1.5 text-xs text-[#F28B82]">
+                  <p id="contact-email-error" className="mt-1.5 text-xs text-armor-red-text">
                     {errors.email}
                   </p>
                 )}
@@ -204,10 +211,10 @@ export function ContactSection() {
                 aria-invalid={Boolean(errors.subject)}
                 aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
                 placeholder="Frontend Systems Engineer Role / Project Inquiry"
-                className="mt-1.5 w-full rounded-md border border-titanium/20 bg-graphite px-3.5 py-2.5 text-sm text-porcelain placeholder:text-titanium-muted/50 focus:border-reactor-cyan"
+                className="mt-1.5 w-full rounded-md border border-titanium/20 bg-graphite px-3.5 py-2.5 text-sm text-porcelain placeholder:text-placeholder focus:border-reactor-cyan"
               />
               {errors.subject && (
-                <p id="contact-subject-error" className="mt-1.5 text-xs text-[#F28B82]">
+                <p id="contact-subject-error" className="mt-1.5 text-xs text-armor-red-text">
                   {errors.subject}
                 </p>
               )}
@@ -230,10 +237,10 @@ export function ContactSection() {
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'contact-message-error' : undefined}
                 placeholder="Share details on the role, technical challenge, or timeline."
-                className="mt-1.5 w-full rounded-md border border-titanium/20 bg-graphite px-3.5 py-2.5 text-sm text-porcelain placeholder:text-titanium-muted/50 focus:border-reactor-cyan"
+                className="mt-1.5 w-full rounded-md border border-titanium/20 bg-graphite px-3.5 py-2.5 text-sm text-porcelain placeholder:text-placeholder focus:border-reactor-cyan"
               />
               {errors.message && (
-                <p id="contact-message-error" className="mt-1.5 text-xs text-[#F28B82]">
+                <p id="contact-message-error" className="mt-1.5 text-xs text-armor-red-text">
                   {errors.message}
                 </p>
               )}
@@ -257,16 +264,17 @@ export function ContactSection() {
             )}
 
             <div className="mt-6 flex items-center justify-end">
-              <button
+              <IndustrialButton
                 type="submit"
+                variant="primary"
+                size="lg"
                 disabled={submitState === 'submitting'}
-                className="inline-flex items-center gap-2 rounded-md bg-armor-red px-5 py-2.5 text-sm font-semibold text-porcelain transition-colors hover:bg-armor-red/90 disabled:opacity-60 whitespace-nowrap"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span>
                   {submitState === 'submitting' ? 'Sending Inquiry…' : 'Send Inquiry'}
                 </span>
-              </button>
+              </IndustrialButton>
             </div>
           </form>
         </div>

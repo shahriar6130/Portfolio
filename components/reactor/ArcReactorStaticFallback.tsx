@@ -31,17 +31,17 @@ export function ArcReactorStaticFallback({
       >
         <defs>
           <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#55C9DF" stopOpacity="0.45" />
-            <stop offset="55%" stopColor="#55C9DF" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#10151D" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--color-reactor-cyan)" stopOpacity="0.45" />
+            <stop offset="55%" stopColor="var(--color-reactor-cyan)" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="var(--color-graphite)" stopOpacity="0" />
           </radialGradient>
         </defs>
 
         <circle cx="210" cy="210" r="185" fill="url(#coreGlow)" />
 
         {/* Technical crosshair axes */}
-        <line x1="20" y1="210" x2="400" y2="210" stroke="#D8DEE5" strokeOpacity="0.18" strokeDasharray="4 4" />
-        <line x1="210" y1="20" x2="210" y2="400" stroke="#D8DEE5" strokeOpacity="0.18" strokeDasharray="4 4" />
+        <line x1="20" y1="210" x2="400" y2="210" stroke="var(--color-titanium)" strokeOpacity="0.18" strokeDasharray="4 4" />
+        <line x1="210" y1="20" x2="210" y2="400" stroke="var(--color-titanium)" strokeOpacity="0.18" strokeDasharray="4 4" />
 
         {/* Outer Titanium Assembly */}
         <g transform={`translate(210 210) scale(${ringScale}) translate(-210 -210)`}>
@@ -50,7 +50,7 @@ export function ArcReactorStaticFallback({
             cy="210"
             r="164"
             fill="none"
-            stroke="#D8DEE5"
+            stroke="var(--color-titanium)"
             strokeWidth="2.5"
             strokeOpacity="0.7"
           />
@@ -59,7 +59,7 @@ export function ArcReactorStaticFallback({
             cy="210"
             r="148"
             fill="none"
-            stroke="#D8DEE5"
+            stroke="var(--color-titanium)"
             strokeWidth="1"
             strokeDasharray="12 6"
             strokeOpacity="0.45"
@@ -78,7 +78,7 @@ export function ArcReactorStaticFallback({
                 y1={y1}
                 x2={x2}
                 y2={y2}
-                stroke={accent ? '#B52B32' : '#D8DEE5'}
+                stroke={accent ? 'var(--color-armor-red)' : 'var(--color-titanium)'}
                 strokeWidth={accent ? '4' : '2'}
                 strokeOpacity={accent ? '0.9' : '0.6'}
               />
@@ -93,7 +93,7 @@ export function ArcReactorStaticFallback({
             cy="210"
             r="122"
             fill="none"
-            stroke="#D7A84B"
+            stroke="var(--color-stark-gold)"
             strokeWidth="2"
             strokeOpacity="0.85"
           />
@@ -102,7 +102,7 @@ export function ArcReactorStaticFallback({
             cy="210"
             r="108"
             fill="none"
-            stroke="#D7A84B"
+            stroke="var(--color-stark-gold)"
             strokeWidth="1"
             strokeDasharray="6 6"
             strokeOpacity="0.55"
@@ -119,8 +119,8 @@ export function ArcReactorStaticFallback({
                 width="14"
                 height="8"
                 rx="1.5"
-                fill="#161D28"
-                stroke="#D7A84B"
+                fill="var(--color-graphite-elevated)"
+                stroke="var(--color-stark-gold)"
                 strokeWidth="1.5"
                 transform={`rotate(${idx * 36 + 90} ${cx} ${cy})`}
               />
@@ -134,33 +134,33 @@ export function ArcReactorStaticFallback({
             cx="210"
             cy="210"
             r="68"
-            fill="#10151D"
-            stroke="#55C9DF"
+            fill="var(--color-graphite)"
+            stroke="var(--color-reactor-cyan)"
             strokeWidth="2.5"
           />
           <circle
             cx="210"
             cy="210"
             r="46"
-            fill="#55C9DF"
+            fill="var(--color-reactor-cyan)"
             fillOpacity="0.16"
-            stroke="#55C9DF"
+            stroke="var(--color-reactor-cyan)"
             strokeWidth="1.5"
           />
           <polygon
             points="210,174 241,228 179,228"
             fill="none"
-            stroke="#F1F0EB"
+            stroke="var(--color-porcelain)"
             strokeWidth="1.5"
             strokeOpacity="0.8"
           />
-          <circle cx="210" cy="210" r="14" fill="#55C9DF" />
+          <circle cx="210" cy="210" r="14" fill="var(--color-reactor-cyan)" />
         </g>
       </svg>
 
-      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-titanium-muted">
+      <div className="technical-meta absolute bottom-4 left-4 right-4 flex items-center justify-between text-titanium-muted">
         <span>MARK IX SCHEMATIC · STATIC MODE</span>
-        <span className="tabular-nums">SEPARATION {Math.round(explodedFactor * 100)}%</span>
+        <span>SEPARATION {Math.round(explodedFactor * 100)}%</span>
       </div>
     </div>
   );

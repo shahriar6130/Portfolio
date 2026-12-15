@@ -2,16 +2,19 @@
 
 import React from 'react';
 import { Printer } from 'lucide-react';
+import { IndustrialButton } from '@/components/ui/IndustrialPrimitives';
 
 export function PrintResumeButton() {
   return (
-    <button
+    <IndustrialButton
       type="button"
+      variant="primary"
+      size="sm"
       onClick={() => window.print()}
-      className="no-print inline-flex items-center gap-2 rounded-md bg-armor-red px-4 py-2 text-xs font-semibold text-porcelain transition-colors hover:bg-armor-red/90 whitespace-nowrap"
+      className="no-print"
     >
       <Printer className="h-4 w-4" aria-hidden="true" />
       <span>Print / Save PDF</span>
-    </button>
+    </IndustrialButton>
   );
 }

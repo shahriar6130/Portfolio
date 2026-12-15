@@ -16,14 +16,14 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label="Footer links" className="flex flex-wrap items-center gap-6 text-xs font-medium text-titanium-muted">
-          <Link href="/resume" className="whitespace-nowrap hover:text-porcelain">
+          <Link href="/resume" className="whitespace-nowrap transition-colors hover:text-porcelain">
             Resume
           </Link>
           <a
             href={ENGINEER_PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="whitespace-nowrap hover:text-porcelain"
+            className="whitespace-nowrap transition-colors hover:text-porcelain"
           >
             GitHub
           </a>
@@ -31,11 +31,11 @@ export function SiteFooter() {
             href={ENGINEER_PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="whitespace-nowrap hover:text-porcelain"
+            className="whitespace-nowrap transition-colors hover:text-porcelain"
           >
             LinkedIn
           </a>
-          <a href="#top" className="whitespace-nowrap hover:text-porcelain">
+          <a href="#top" className="whitespace-nowrap transition-colors hover:text-porcelain">
             Back to top
           </a>
         </nav>

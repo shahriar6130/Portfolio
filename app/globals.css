@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* Approved Core Palette */
   --color-graphite: #10151D;
   --color-graphite-elevated: #161D28;
   --color-graphite-surface: #1B2330;
@@ -11,6 +12,16 @@
   --color-reactor-cyan: #55C9DF;
   --color-porcelain: #F1F0EB;
 
+  /* Derived Hybrid Surface & AA-Contrast Semantic Tokens */
+  --color-porcelain-elevated: #F8F7F4;
+  --color-porcelain-surface: #E7E5DE;
+  --color-ink-muted: #445061;
+  --color-cyan-ink: #0B6375;
+  --color-gold-ink: #7D530E;
+  --color-armor-red-text: #EE8388;
+  --color-placeholder: #8A96A6;
+
+  /* Typography */
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
@@ -18,14 +29,14 @@
 
 @layer base {
   html {
-    background-color: #10151D;
-    color: #F1F0EB;
+    background-color: var(--color-graphite);
+    color: var(--color-porcelain);
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #10151D;
-    color: #F1F0EB;
+    background-color: var(--color-graphite);
+    color: var(--color-porcelain);
     font-family: var(--font-sans);
     line-height: 1.6;
     overflow-x: hidden;
@@ -39,7 +50,12 @@
   }
 
   :focus-visible {
-    outline: 2px solid #55C9DF;
+    outline: 2px solid var(--color-reactor-cyan);
+    outline-offset: 3px;
+  }
+
+  .surface-porcelain :focus-visible {
+    outline: 2px solid var(--color-cyan-ink);
     outline-offset: 3px;
   }
 }
@@ -49,6 +65,52 @@
     linear-gradient(to right, rgba(216, 222, 229, 0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(216, 222, 229, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+.industrial-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(16, 21, 29, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 21, 29, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@layer components {
+  .eyebrow-dark {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.05em;
+    color: var(--color-reactor-cyan);
+  }
+
+  .eyebrow-light {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.05em;
+    color: var(--color-cyan-ink);
+  }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  @media (min-width: 640px) {
+    .section-heading {
+      font-size: 2.25rem;
+    }
+  }
+
+  .technical-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -68,7 +130,7 @@
   html,
   body {
     background: #ffffff !important;
-    color: #10151D !important;
+    color: #000000 !important;
   }
   .no-print {
     display: none !important;
