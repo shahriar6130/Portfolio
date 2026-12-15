@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-graphite: #10151D;
+  --color-graphite-elevated: #161D28;
+  --color-graphite-surface: #1B2330;
+  --color-titanium: #D8DEE5;
+  --color-titanium-muted: #98A4B3;
+  --color-armor-red: #B52B32;
+  --color-stark-gold: #D7A84B;
+  --color-reactor-cyan: #55C9DF;
+  --color-porcelain: #F1F0EB;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #10151D;
+    color: #F1F0EB;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #10151D;
+    color: #F1F0EB;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #55C9DF;
+    outline-offset: 3px;
+  }
+}
+
+.industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(216, 222, 229, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(216, 222, 229, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #10151D !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
