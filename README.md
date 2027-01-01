@@ -1,0 +1,53 @@
+# Shahriar Islam — Portfolio
+
+Personal software engineering portfolio of **Shahriar Islam**, a Computer Science & Engineering student at the University of Dhaka. The site showcases selected full-stack products, applied AI projects, competitive achievements, and academic work.
+
+**[Visit the live portfolio](https://shahriar6130.github.io/Portfolio/)** · [View résumé](https://shahriar6130.github.io/Portfolio/resume.html) · [GitHub profile](https://github.com/shahriar6130)
+
+## Highlights
+
+- **Shakkho** — National champion, Legal-Tech Hackathon 2026; team leader of Res Judicata Digitalis. [Official UNDP announcement](https://www.undp.org/bangladesh/press-releases/young-innovators-reimagine-future-digital-legal-aid-bangladesh).
+- **Abhijatri** — Bangla-first travel companion.
+- **Orqestra** — AI-assisted HR and hiring platform.
+- **DUNITE-CMS** — Content management and product engineering.
+- **AutoReelEngine** — AI-powered short-form video generation and DevOps.
+- **Academic journey** — Admission Calendar, Snake Game, CourseSphere, EcoGuard, and Abhijatri.
+
+## About the website
+
+The portfolio is built with semantic HTML, CSS, and vanilla JavaScript. It features Geist typography, responsive layouts, a light/dark theme, project filtering, subtle animations, a printable résumé, and an email composer.
+
+## Repository structure
+
+| File | Purpose |
+| --- | --- |
+| `docs/index.html` | Main portfolio website |
+| `docs/resume.html` | Printable professional résumé |
+| `docs/.nojekyll` | Enables static-file serving on GitHub Pages |
+
+## Run locally
+
+Clone this repository, then serve the `docs` directory with any static web server.
+
+```bash
+git clone https://github.com/shahriar6130/Portfolio.git
+cd Portfolio
+python3 -m http.server 8000 --directory docs
+```
+
+Open [http://localhost:8000](http://localhost:8000).
+
+## Deployment
+
+GitHub Pages publishes the `docs/` folder on the `main` branch. Changes committed to this folder automatically trigger a deployment. The site uses relative paths so it works both locally and at the repository's Pages URL.
+
+## Connect
+
+- [LinkedIn](https://www.linkedin.com/in/shahriar-islam-ai6130io)
+- [GitHub](https://github.com/shahriar6130)
+- [Codeforces](https://codeforces.com/profile/shahriar-6138)
+- [Professional email](mailto:reach.shahriarislam@gmail.com)
+
+---
+
+© 2027 Shahriar Islam
