@@ -2,7 +2,7 @@
 
 Personal software engineering portfolio of **Shahriar Islam**, a Computer Science & Engineering student at the University of Dhaka. The site showcases selected full-stack products, applied AI projects, competitive achievements, and academic work.
 
-**[Visit the live portfolio](https://shahriar6130.github.io/Portfolio/)** · [View résumé](https://shahriar6130.github.io/Portfolio/resume.html) · [GitHub profile](https://github.com/shahriar6130)
+**[Visit the live portfolio](https://shahriar6130.github.io/)** · [View résumé](https://shahriar6130.github.io/resume.html) · [GitHub profile](https://github.com/shahriar6130)
 
 ## Highlights
 
@@ -39,7 +39,7 @@ Open [http://localhost:8000](http://localhost:8000).
 
 ## Deployment
 
-GitHub Pages publishes the `docs/` folder on the `main` branch. Changes committed to this folder automatically trigger a deployment. The site uses relative paths so it works both locally and at the repository's Pages URL.
+GitHub Pages publishes the `docs/` folder on `main` at the original project URL. The [personal website repository](https://github.com/shahriar6130/shahriar6130.github.io) deploys the same source to the shorter personal address every six hours and supports manual deployments. Relative paths keep both URLs and local previews working.
 
 ## Connect
 
