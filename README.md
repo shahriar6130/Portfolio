@@ -2,7 +2,7 @@
 
 Personal software engineering portfolio of **Shahriar Islam**, a Computer Science & Engineering student at the University of Dhaka. The site showcases selected full-stack products, applied AI projects, competitive achievements, and academic work.
 
-**[Visit the live portfolio](https://shahriar6130.github.io/)** · [View résumé](https://shahriar6130.github.io/resume.html) · [GitHub profile](https://github.com/shahriar6130)
+**[Visit the live portfolio](https://shahriar6130.github.io/)** · [View résumé](https://shahriar6130.github.io/Shahriar_Islam.pdf) · [GitHub profile](https://github.com/shahriar6130)
 
 ## Highlights
 
@@ -15,14 +15,15 @@ Personal software engineering portfolio of **Shahriar Islam**, a Computer Scienc
 
 ## About the website
 
-The portfolio is built with semantic HTML, CSS, and vanilla JavaScript. It features Geist typography, responsive layouts, a light/dark theme, project filtering, subtle animations, a printable résumé, and an email composer.
+The portfolio is built with semantic HTML, CSS, and vanilla JavaScript. It features Geist typography, responsive layouts, a light/dark theme, project filtering, subtle animations, the original PDF résumé, and an email composer.
 
 ## Repository structure
 
 | File | Purpose |
 | --- | --- |
 | `docs/index.html` | Main portfolio website |
-| `docs/resume.html` | Printable professional résumé |
+| `docs/Shahriar_Islam.pdf` | Original professional résumé |
+| `docs/resume.html` | Compatibility link to the PDF |
 | `docs/.nojekyll` | Enables static-file serving on GitHub Pages |
 
 ## Run locally
